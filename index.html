@@ -79,7 +79,7 @@ button:active{transform:scale(.96)}
  50%{transform:scale(1.2)}
 }
 
-/* ФОТОГРАФИИ */
+/* ФОТО */
 .photos{
  width:100%;
  max-width:650px;
@@ -96,7 +96,6 @@ button:active{transform:scale(.96)}
  padding:12px 12px 35px;
  color:#593044;
  box-shadow:0 15px 40px #0008;
- border-radius:2px;
  overflow:hidden;
 }
 .photo:first-child{transform:rotate(-2deg)}
@@ -133,7 +132,34 @@ button:active{transform:scale(.96)}
  padding:30px;
  box-shadow:0 15px 45px #0005;
 }
-.secret{
+
+/* ФИНАЛ */
+.final-box{
+ width:100%;
+ max-width:650px;
+ padding:30px 22px;
+ background:#301522;
+ border:1px solid #a85b78;
+ box-shadow:0 15px 45px #0005;
+}
+.answers{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin-top:20px;
+}
+.answers button{
+ min-width:145px;
+ margin-top:10px;
+}
+.yes{
+ background:linear-gradient(135deg,#c65c7e,#8c3155);
+}
+.think{
+ background:#402333;
+}
+.result{
  display:none;
  margin-top:30px;
  animation:appear 1s;
@@ -152,6 +178,7 @@ footer{
 
 <body>
 
+<!-- ПЕРВЫЙ ЭКРАН -->
 <section>
  <div class="small">одна маленькая история</div>
  <h1>Рита ❤️</h1>
@@ -165,6 +192,7 @@ footer{
  </button>
 </section>
 
+<!-- ФОТОГРАФИИ -->
 <section id="photos">
  <div class="small">наши воспоминания</div>
  <h2>Это только начало...</h2>
@@ -172,17 +200,20 @@ footer{
 
  <div class="photos">
   <div class="photo">
-   <img src="photo1.jpg" alt="Наше первое фото">
+   <img src="IMG_20261230_183949_777.jpg"
+   alt="Наше первое фото">
    <span>Наш маленький момент ❤️</span>
   </div>
 
   <div class="photo">
-   <img src="photo2.jpg" alt="Наше второе фото">
+   <img src="IMG_20261230_183949_218.jpg"
+   alt="Наше второе фото">
    <span>Ещё одно воспоминание</span>
   </div>
  </div>
 </section>
 
+<!-- ПЕРВЫЙ ПОЦЕЛУЙ -->
 <section>
  <div class="small">я помню</div>
  <h2>Тот самый поцелуй</h2>
@@ -204,6 +235,7 @@ footer{
  </div>
 </section>
 
+<!-- ЛИЧНОЕ ПИСЬМО -->
 <section>
  <div class="small">от всего сердца</div>
  <h2>Рита, это для тебя</h2>
@@ -228,22 +260,50 @@ footer{
  </div>
 </section>
 
-<section>
- <div class="small">и напоследок...</div>
- <h2>У меня есть секрет</h2>
- <p>Нажми на кнопку. Это только для тебя.</p>
+<!-- ГЛАВНЫЙ ВОПРОС -->
+<section id="question">
+ <div class="small">и кое-что очень важное</div>
+ <h2>Рита, у меня есть вопрос...</h2>
 
- <button onclick="secret()" id="secretBtn">
-  Открыть секрет ♥
- </button>
-
- <div class="secret" id="secretText">
-  <h2>Ты особенная ❤️</h2>
-  <p>
-   И я хочу, чтобы наша история
-   продолжалась и становилась ещё красивее.
-  </p>
+ <div class="final-box">
   <div class="heart">♥</div>
+
+  <p>
+   Мне очень нравится проводить с тобой время.
+   Мне хочется быть ближе к тебе,
+   чаще видеть тебя, обнимать и целовать.
+  </p>
+
+  <p>
+   И у меня есть один вопрос,
+   который я давно хотел задать...
+  </p>
+
+  <h2>
+   Может, попробуем быть не просто
+   друг для друга кем-то особенным,
+   а начнём встречаться? ❤️
+  </h2>
+
+  <p>
+   Я был бы очень счастлив,
+   если бы ты тоже этого хотела.
+   Но не хочу торопить тебя —
+   мне важно, чтобы твоё решение
+   было искренним.
+  </p>
+
+  <div class="answers">
+   <button class="yes" onclick="answer('yes')">
+    Да ❤️
+   </button>
+
+   <button class="think" onclick="answer('think')">
+    Мне нужно подумать
+   </button>
+  </div>
+
+  <div class="result" id="result"></div>
  </div>
 </section>
 
@@ -257,9 +317,37 @@ function go(id){
   behavior:"smooth"
  });
 }
-function secret(){
- document.getElementById("secretText").style.display="block";
- document.getElementById("secretBtn").innerText="Секрет открыт ❤️";
+
+function answer(type){
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ if(type==="yes"){
+  result.innerHTML=`
+   <div class="heart">❤️</div>
+   <h2>Ты сделала меня счастливым!</h2>
+   <p>
+    Тогда давай создавать нашу историю вместе.
+    Я очень рад, что ты этого тоже хочешь!
+   </p>
+  `;
+ }else{
+  result.innerHTML=`
+   <div class="heart">🌷</div>
+   <h2>Конечно, не торопись.</h2>
+   <p>
+    Я понимаю. Мне важно, чтобы тебе было
+    комфортно и чтобы ты сама захотела этого.
+    Спасибо, что прочитала моё письмо ❤️
+   </p>
+  `;
+ }
+
+ result.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
 }
 </script>
 
