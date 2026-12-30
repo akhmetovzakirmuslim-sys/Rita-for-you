@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#180b13">
 <title>Рита, это для тебя ❤️</title>
 
@@ -21,28 +21,34 @@ body:before{
  content:"";
  position:fixed;
  inset:0;
+ background:radial-gradient(ellipse at top,#59243c,transparent 65%);
  pointer-events:none;
- background:radial-gradient(circle at 50% 0,#63283e,transparent 65%);
  z-index:-1;
 }
 section{
  min-height:100vh;
- padding:80px 20px;
+ padding:75px 20px;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  text-align:center;
 }
+.small{
+ font:11px Arial,sans-serif;
+ letter-spacing:4px;
+ color:#e7a5b9;
+ text-transform:uppercase;
+}
 h1{
  font-size:clamp(65px,15vw,115px);
  color:#ffd5e1;
- margin:25px 0;
  font-weight:normal;
+ margin:25px 0;
  text-shadow:0 0 35px #e76b9477;
 }
 h2{
- font-size:clamp(32px,7vw,48px);
+ font-size:clamp(30px,7vw,48px);
  color:#f6b6ca;
  font-weight:normal;
 }
@@ -51,12 +57,6 @@ p{
  font-size:19px;
  line-height:1.8;
  color:#ead3da;
-}
-.small{
- font:12px Arial,sans-serif;
- letter-spacing:4px;
- color:#e7a5b9;
- text-transform:uppercase;
 }
 button{
  background:linear-gradient(135deg,#bd5478,#70263f);
@@ -69,44 +69,64 @@ button{
  margin-top:20px;
  transition:.3s;
 }
-button:hover{transform:scale(1.05)}
+button:active{transform:scale(.96)}
 .heart{
  font-size:35px;
  color:#ff9fbd;
  animation:pulse 1.5s infinite;
 }
 @keyframes pulse{
- 50%{transform:scale(1.25)}
+ 50%{transform:scale(1.2)}
 }
+
+/* ФОТОГРАФИИ */
 .photos{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:30px;
- margin-top:30px;
+ width:100%;
+ max-width:650px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px;
+ align-items:start;
+ margin:35px auto;
 }
 .photo{
- width:min(270px,42vw);
+ width:100%;
+ min-width:0;
  background:#fff7f1;
  padding:12px 12px 35px;
  color:#593044;
  box-shadow:0 15px 40px #0008;
- transform:rotate(-4deg);
+ border-radius:2px;
+ overflow:hidden;
 }
-.photo:nth-child(2){transform:rotate(4deg)}
+.photo:first-child{transform:rotate(-2deg)}
+.photo:nth-child(2){transform:rotate(2deg)}
 .photo img{
- width:100%;
- height:300px;
- object-fit:cover;
  display:block;
- background:#d9b8c2;
+ width:100%;
+ height:260px;
+ object-fit:contain;
+ object-position:center;
+ background:#ead8dc;
 }
 .photo span{
  display:block;
  padding-top:14px;
+ font-size:14px;
  font-style:italic;
+ text-align:center;
 }
+@media(max-width:500px){
+ .photos{gap:12px}
+ .photo{padding:8px 8px 25px}
+ .photo img{height:190px}
+ .photo span{font-size:11px}
+ p{font-size:17px}
+}
+
+/* ПИСЬМА */
 .letter{
+ width:100%;
  max-width:700px;
  background:#301522;
  border:1px solid #87435c;
@@ -126,10 +146,6 @@ footer{
  padding:30px;
  text-align:center;
  color:#b98b9b;
-}
-@media(max-width:500px){
- .photo img{height:220px}
- p{font-size:17px}
 }
 </style>
 </head>
@@ -156,11 +172,12 @@ footer{
 
  <div class="photos">
   <div class="photo">
-   <img src="photo1.jpg" alt="Наше фото 1">
+   <img src="photo1.jpg" alt="Наше первое фото">
    <span>Наш маленький момент ❤️</span>
   </div>
+
   <div class="photo">
-   <img src="photo2.jpg" alt="Наше фото 2">
+   <img src="photo2.jpg" alt="Наше второе фото">
    <span>Ещё одно воспоминание</span>
   </div>
  </div>
@@ -248,4 +265,3 @@ function secret(){
 
 </body>
 </html>
-
