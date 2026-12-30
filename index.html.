@@ -1,1 +1,251 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180b13">
+<title>Рита, это для тебя ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#180b13;
+ color:#fff0f3;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(circle at 50% 0,#63283e,transparent 65%);
+ z-index:-1;
+}
+section{
+ min-height:100vh;
+ padding:80px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+h1{
+ font-size:clamp(65px,15vw,115px);
+ color:#ffd5e1;
+ margin:25px 0;
+ font-weight:normal;
+ text-shadow:0 0 35px #e76b9477;
+}
+h2{
+ font-size:clamp(32px,7vw,48px);
+ color:#f6b6ca;
+ font-weight:normal;
+}
+p{
+ max-width:650px;
+ font-size:19px;
+ line-height:1.8;
+ color:#ead3da;
+}
+.small{
+ font:12px Arial,sans-serif;
+ letter-spacing:4px;
+ color:#e7a5b9;
+ text-transform:uppercase;
+}
+button{
+ background:linear-gradient(135deg,#bd5478,#70263f);
+ color:white;
+ border:1px solid #e8a9bc;
+ border-radius:40px;
+ padding:16px 27px;
+ font-size:16px;
+ cursor:pointer;
+ margin-top:20px;
+ transition:.3s;
+}
+button:hover{transform:scale(1.05)}
+.heart{
+ font-size:35px;
+ color:#ff9fbd;
+ animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.25)}
+}
+.photos{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:30px;
+ margin-top:30px;
+}
+.photo{
+ width:min(270px,42vw);
+ background:#fff7f1;
+ padding:12px 12px 35px;
+ color:#593044;
+ box-shadow:0 15px 40px #0008;
+ transform:rotate(-4deg);
+}
+.photo:nth-child(2){transform:rotate(4deg)}
+.photo img{
+ width:100%;
+ height:300px;
+ object-fit:cover;
+ display:block;
+ background:#d9b8c2;
+}
+.photo span{
+ display:block;
+ padding-top:14px;
+ font-style:italic;
+}
+.letter{
+ max-width:700px;
+ background:#301522;
+ border:1px solid #87435c;
+ padding:30px;
+ box-shadow:0 15px 45px #0005;
+}
+.secret{
+ display:none;
+ margin-top:30px;
+ animation:appear 1s;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+footer{
+ padding:30px;
+ text-align:center;
+ color:#b98b9b;
+}
+@media(max-width:500px){
+ .photo img{height:220px}
+ p{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<section>
+ <div class="small">одна маленькая история</div>
+ <h1>Рита ❤️</h1>
+ <div class="heart">♥</div>
+ <p>
+  Я сделал эту страничку специально для тебя.
+  Здесь есть кое-что, что я хочу тебе сказать.
+ </p>
+ <button onclick="go('photos')">
+  Открыть нашу историю
+ </button>
+</section>
+
+<section id="photos">
+ <div class="small">наши воспоминания</div>
+ <h2>Это только начало...</h2>
+ <p>Два момента, которые хочется сохранить.</p>
+
+ <div class="photos">
+  <div class="photo">
+   <img src="photo1.jpg" alt="Наше фото 1">
+   <span>Наш маленький момент ❤️</span>
+  </div>
+  <div class="photo">
+   <img src="photo2.jpg" alt="Наше фото 2">
+   <span>Ещё одно воспоминание</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="small">я помню</div>
+ <h2>Тот самый поцелуй</h2>
+
+ <div class="letter">
+  <p>
+   Я помню тот момент в школе.
+   Первый этаж, где никого не было...
+  </p>
+  <p>
+   Казалось бы, обычное место.
+   Но именно там произошло то,
+   что стало для меня особенным воспоминанием.
+  </p>
+  <p>
+   И если бы можно было вернуться в тот момент,
+   я бы с удовольствием пережил его ещё раз.
+  </p>
+ </div>
+</section>
+
+<section>
+ <div class="small">от всего сердца</div>
+ <h2>Рита, это для тебя</h2>
+
+ <div class="letter">
+  <p>
+   Мне хочется чаще видеть твою улыбку,
+   проводить с тобой больше времени,
+   обнимать тебя и целовать.
+  </p>
+  <p>
+   Хочется больше наших встреч,
+   разговоров, смеха и моментов,
+   которые будут только нашими.
+  </p>
+  <p>
+   Я не знаю, что ждёт нас впереди,
+   но очень хочу, чтобы впереди
+   было ещё много счастливых воспоминаний.
+  </p>
+  <p>Ты мне очень дорога. ❤️</p>
+ </div>
+</section>
+
+<section>
+ <div class="small">и напоследок...</div>
+ <h2>У меня есть секрет</h2>
+ <p>Нажми на кнопку. Это только для тебя.</p>
+
+ <button onclick="secret()" id="secretBtn">
+  Открыть секрет ♥
+ </button>
+
+ <div class="secret" id="secretText">
+  <h2>Ты особенная ❤️</h2>
+  <p>
+   И я хочу, чтобы наша история
+   продолжалась и становилась ещё красивее.
+  </p>
+  <div class="heart">♥</div>
+ </div>
+</section>
+
+<footer>
+ Сделано с любовью. Только для Риты ❤️
+</footer>
+
+<script>
+function go(id){
+ document.getElementById(id).scrollIntoView({
+  behavior:"smooth"
+ });
+}
+function secret(){
+ document.getElementById("secretText").style.display="block";
+ document.getElementById("secretBtn").innerText="Секрет открыт ❤️";
+}
+</script>
+
+</body>
+</html>
+
